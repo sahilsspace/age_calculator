@@ -1,0 +1,302 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+:root {
+  /* Cyberpunk Color Palette */
+  --neon-cyan: #00ffff;
+  --neon-cyan-glow: rgba(0, 255, 255, 0.5);
+  --electric-purple: #bf00ff;
+  --electric-purple-glow: rgba(191, 0, 255, 0.5);
+  --hot-pink: #ff00ff;
+  --hot-pink-glow: rgba(255, 0, 255, 0.5);
+  --toxic-green: #39ff14;
+  --toxic-green-glow: rgba(57, 255, 20, 0.5);
+  --deep-black: #0a0a0a;
+  --dark-gray: #1a1a1a;
+  --mid-gray: #2a2a2a;
+  --light-gray: #888888;
+
+  /* Background */
+  --background: var(--deep-black);
+  --foreground: var(--neon-cyan);
+}
+
+@theme inline {
+  /* Colors */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-neon-cyan: var(--neon-cyan);
+  --color-electric-purple: var(--electric-purple);
+  --color-hot-pink: var(--hot-pink);
+  --color-toxic-green: var(--toxic-green);
+  --color-deep-black: var(--deep-black);
+  --color-dark-gray: var(--dark-gray);
+  --color-mid-gray: var(--mid-gray);
+  --color-light-gray: var(--light-gray);
+
+  /* Fonts */
+  --font-heading: 'Orbitron', sans-serif;
+  --font-body: 'Rajdhani', sans-serif;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Cyberpunk Grid Background */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image:
+    linear-gradient(var(--neon-cyan) 1px, transparent 1px),
+    linear-gradient(90deg, var(--neon-cyan) 1px, transparent 1px);
+  background-size: 50px 50px;
+  opacity: 0.03;
+  z-index: -1;
+  animation: gridMove 20s linear infinite;
+}
+
+@keyframes gridMove {
+  0% {
+    transform: translate(0, 0);
+  }
+
+  100% {
+    transform: translate(50px, 50px);
+  }
+}
+
+/* Scanline Effect */
+body::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom,
+      transparent 50%,
+      rgba(0, 255, 255, 0.02) 50%);
+  background-size: 100% 4px;
+  z-index: 999;
+  pointer-events: none;
+  animation: scanline 8s linear infinite;
+}
+
+@keyframes scanline {
+  0% {
+    transform: translateY(0);
+  }
+
+  100% {
+    transform: translateY(4px);
+  }
+}
+
+/* Neon Glow Text */
+.neon-text {
+  text-shadow:
+    0 0 10px var(--neon-cyan-glow),
+    0 0 20px var(--neon-cyan-glow),
+    0 0 30px var(--neon-cyan-glow),
+    0 0 40px var(--neon-cyan);
+}
+
+.neon-text-purple {
+  text-shadow:
+    0 0 10px var(--electric-purple-glow),
+    0 0 20px var(--electric-purple-glow),
+    0 0 30px var(--electric-purple-glow),
+    0 0 40px var(--electric-purple);
+}
+
+.neon-text-pink {
+  text-shadow:
+    0 0 10px var(--hot-pink-glow),
+    0 0 20px var(--hot-pink-glow),
+    0 0 30px var(--hot-pink-glow),
+    0 0 40px var(--hot-pink);
+}
+
+.neon-text-green {
+  text-shadow:
+    0 0 10px var(--toxic-green-glow),
+    0 0 20px var(--toxic-green-glow),
+    0 0 30px var(--toxic-green-glow),
+    0 0 40px var(--toxic-green);
+}
+
+/* Neon Border */
+.neon-border {
+  border: 2px solid var(--neon-cyan);
+  box-shadow:
+    0 0 10px var(--neon-cyan-glow),
+    0 0 20px var(--neon-cyan-glow),
+    inset 0 0 10px var(--neon-cyan-glow),
+    inset 0 0 20px var(--neon-cyan-glow);
+}
+
+.neon-border-purple {
+  border: 2px solid var(--electric-purple);
+  box-shadow:
+    0 0 10px var(--electric-purple-glow),
+    0 0 20px var(--electric-purple-glow),
+    inset 0 0 10px var(--electric-purple-glow),
+    inset 0 0 20px var(--electric-purple-glow);
+}
+
+.neon-border-pink {
+  border: 2px solid var(--hot-pink);
+  box-shadow:
+    0 0 10px var(--hot-pink-glow),
+    0 0 20px var(--hot-pink-glow),
+    inset 0 0 10px var(--hot-pink-glow),
+    inset 0 0 20px var(--hot-pink-glow);
+}
+
+/* Glass Morphism */
+.glass {
+  background: rgba(26, 26, 26, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* Holographic Gradient */
+.holographic {
+  background: linear-gradient(135deg,
+      var(--neon-cyan) 0%,
+      var(--electric-purple) 25%,
+      var(--hot-pink) 50%,
+      var(--electric-purple) 75%,
+      var(--neon-cyan) 100%);
+  background-size: 200% 200%;
+  animation: holographicShift 3s ease infinite;
+}
+
+@keyframes holographicShift {
+
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Pulsing Glow Animation */
+.pulse-glow {
+  animation: pulseGlow 2s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+
+  0%,
+  100% {
+    box-shadow:
+      0 0 10px var(--neon-cyan-glow),
+      0 0 20px var(--neon-cyan-glow),
+      0 0 30px var(--neon-cyan-glow);
+  }
+
+  50% {
+    box-shadow:
+      0 0 20px var(--neon-cyan-glow),
+      0 0 30px var(--neon-cyan-glow),
+      0 0 40px var(--neon-cyan-glow),
+      0 0 50px var(--neon-cyan);
+  }
+}
+
+/* Glitch Effect */
+.glitch {
+  position: relative;
+}
+
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.glitch::before {
+  animation: glitch-1 2s infinite;
+  color: var(--hot-pink);
+  z-index: -1;
+}
+
+.glitch::after {
+  animation: glitch-2 2s infinite;
+  color: var(--neon-cyan);
+  z-index: -2;
+}
+
+@keyframes glitch-1 {
+
+  0%,
+  100% {
+    transform: translate(0);
+  }
+
+  20% {
+    transform: translate(-2px, 2px);
+  }
+
+  40% {
+    transform: translate(-2px, -2px);
+  }
+
+  60% {
+    transform: translate(2px, 2px);
+  }
+
+  80% {
+    transform: translate(2px, -2px);
+  }
+}
+
+@keyframes glitch-2 {
+
+  0%,
+  100% {
+    transform: translate(0);
+  }
+
+  20% {
+    transform: translate(2px, -2px);
+  }
+
+  40% {
+    transform: translate(2px, 2px);
+  }
+
+  60% {
+    transform: translate(-2px, -2px);
+  }
+
+  80% {
+    transform: translate(-2px, 2px);
+  }
+}
+
+/* Utility Classes */
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
